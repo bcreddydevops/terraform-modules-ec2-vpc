@@ -20,6 +20,30 @@ terraform-modules-demo/
 ├── dev.tfvars
 ├── prod.tfvars
 └── modules/
+    ├── vpc_sg/
+    │   ├── main.tf
+    │   ├── variables.tf
+    │   └── outputs.tf
+    └── ec2/
+        ├── main.tf
+        ├── variables.tf
+        └── outputs.tf
+
+
+Root Module
+   |
+   |-- calls vpc_sg module
+   |       |
+   |       |-- creates VPC
+   |       |-- creates Subnet
+   |       |-- creates Security Group
+   |
+   |-- calls ec2 module
+           |
+           |-- uses subnet_id from vpc_sg module
+           |-- uses security_group_id from vpc_sg module
+           |-- creates EC2
+           |-- installs NGINX
 ```
 
 ## DEV Commands
